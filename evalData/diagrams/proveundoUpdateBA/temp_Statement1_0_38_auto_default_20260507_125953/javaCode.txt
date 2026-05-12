@@ -1,0 +1,1 @@
+newBalance = self.balance - x

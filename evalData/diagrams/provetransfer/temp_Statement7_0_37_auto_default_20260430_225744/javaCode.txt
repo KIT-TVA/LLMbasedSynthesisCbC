@@ -1,0 +1,1 @@
+ret = self.source.undoUpdate(amount) && (self.destination.update(amount) || (self.source.update(amount) && false));

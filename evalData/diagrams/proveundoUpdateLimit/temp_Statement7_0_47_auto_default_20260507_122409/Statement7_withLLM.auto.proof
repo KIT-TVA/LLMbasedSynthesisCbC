@@ -1,0 +1,310 @@
+\profile "Java Profile";
+
+\settings {
+"#Proof-Settings-Config-File
+#Thu May 07 12:24:34 CEST 2026
+[Choice]DefaultChoices=JavaCard-JavaCard\\:off, Strings-Strings\\:on, assertions-assertions\\:safe, bigint-bigint\\:on, floatRules-floatRules\\:strictfpOnly, initialisation-initialisation\\:disableStaticInitialisation, intRules-intRules\\:arithmeticSemanticsIgnoringOF, integerSimplificationRules-integerSimplificationRules\\:full, javaLoopTreatment-javaLoopTreatment\\:efficient, mergeGenerateIsWeakeningGoal-mergeGenerateIsWeakeningGoal\\:off, methodExpansion-methodExpansion\\:modularOnly, modelFields-modelFields\\:treatAsAxiom, moreSeqRules-moreSeqRules\\:off, permissions-permissions\\:off, programRules-programRules\\:Java, reach-reach\\:on, runtimeExceptions-runtimeExceptions\\:ban, sequences-sequences\\:on, wdChecks-wdChecks\\:off, wdOperator-wdOperator\\:L
+[Labels]UseOriginLabels=true
+[SMTSettings]SelectedTaclets=
+[SMTSettings]UseBuiltUniqueness=false
+[SMTSettings]explicitTypeHierarchy=false
+[SMTSettings]instantiateHierarchyAssumptions=true
+[SMTSettings]integersMaximum=2147483645
+[SMTSettings]integersMinimum=-2147483645
+[SMTSettings]invariantForall=false
+[SMTSettings]maxGenericSorts=2
+[SMTSettings]useConstantsForBigOrSmallIntegers=true
+[SMTSettings]useUninterpretedMultiplication=true
+[StrategyProperty]AUTO_INDUCTION_OPTIONS_KEY=AUTO_INDUCTION_OFF
+[StrategyProperty]BLOCK_OPTIONS_KEY=BLOCK_CONTRACT_INTERNAL
+[StrategyProperty]CLASS_AXIOM_OPTIONS_KEY=CLASS_AXIOM_FREE
+[StrategyProperty]DEP_OPTIONS_KEY=DEP_ON
+[StrategyProperty]INF_FLOW_CHECK_PROPERTY=INF_FLOW_CHECK_FALSE
+[StrategyProperty]LOOP_OPTIONS_KEY=LOOP_SCOPE_INV_TACLET
+[StrategyProperty]METHOD_OPTIONS_KEY=METHOD_CONTRACT
+[StrategyProperty]MPS_OPTIONS_KEY=MPS_MERGE
+[StrategyProperty]NON_LIN_ARITH_OPTIONS_KEY=NON_LIN_ARITH_NONE
+[StrategyProperty]OSS_OPTIONS_KEY=OSS_ON
+[StrategyProperty]QUANTIFIERS_OPTIONS_KEY=QUANTIFIERS_NON_SPLITTING_WITH_PROGS
+[StrategyProperty]QUERYAXIOM_OPTIONS_KEY=QUERYAXIOM_ON
+[StrategyProperty]QUERY_NEW_OPTIONS_KEY=QUERY_OFF
+[StrategyProperty]SPLITTING_OPTIONS_KEY=SPLITTING_DELAYED
+[StrategyProperty]STOPMODE_OPTIONS_KEY=STOPMODE_DEFAULT
+[StrategyProperty]SYMBOLIC_EXECUTION_ALIAS_CHECK_OPTIONS_KEY=SYMBOLIC_EXECUTION_ALIAS_CHECK_NEVER
+[StrategyProperty]SYMBOLIC_EXECUTION_NON_EXECUTION_BRANCH_HIDING_OPTIONS_KEY=SYMBOLIC_EXECUTION_NON_EXECUTION_BRANCH_HIDING_OFF
+[StrategyProperty]USER_TACLETS_OPTIONS_KEY1=USER_TACLETS_OFF
+[StrategyProperty]USER_TACLETS_OPTIONS_KEY2=USER_TACLETS_OFF
+[StrategyProperty]USER_TACLETS_OPTIONS_KEY3=USER_TACLETS_OFF
+[StrategyProperty]VBT_PHASE=VBT_SYM_EX
+[Strategy]ActiveStrategy=JavaCardDLStrategy
+[Strategy]MaximumNumberOfAutomaticApplications=10000
+[Strategy]Timeout=-1
+"
+}
+
+\javaSource "C:/Users/hanna/OneDrive/Dokumente/CorCAInS/LLMSynthesisPipeline/evalData_noPredicates";
+//mutable:{ret};
+//isLoopUpdate:{false};
+\include "helper.key";
+\programVariables {
+int newWithdrawDaily;
+int newWithdrawHourly;
+int x;
+boolean ret;
+int x_old;
+int withdrawHourly4_oldVal;
+int balance7_oldVal;
+int withdrawDaily8_oldVal;
+int HOURLY_LIMIT3_oldVal;
+int DAILY_LIMIT2_oldVal;
+int OVERDRAFT_LIMIT6_oldVal;
+Account self;
+Heap heapAtPre;
+}
+\problem {
+     geq(int::select(heap,
+                     self,
+                     Account::$withdrawDaily),
+         withdrawDaily8_oldVal)
+   & geq(int::select(heap,
+                     self,
+                     Account::$withdrawHourly),
+         withdrawHourly4_oldVal)
+   &   int::select(heap, self, Account::$balance)
+     = sub(balance7_oldVal, x)
+   &   boolean::select(heap,
+                       self,
+                       java.lang.Object::<created>)
+     = TRUE
+   & Account::exactInstance(self) = TRUE
+   & !self = null
+   & java.lang.Object::<inv>(heap, self)
+   & wellFormed(heap)
+-> {heapAtPre:=heap
+    || x_old:=x
+    || HOURLY_LIMIT3_oldVal:=int::select(heap,
+                                         self,
+                                         Account::$HOURLY_LIMIT)
+    || OVERDRAFT_LIMIT6_oldVal:=int::select(heap,
+                                            self,
+                                            Account::$OVERDRAFT_LIMIT)
+    || DAILY_LIMIT2_oldVal:=int::select(heap,
+                                        self,
+                                        Account::$DAILY_LIMIT)}
+     \<{
+       ret = self.undoUpdate(x);
+     }\> (  balanceChangedResult(ret,
+                                 int::select(heap,
+                                             self,
+                                             Account::$balance),
+                                 balance7_oldVal,
+                                 neg(x))
+          & withdrawChangedUndoResult(ret,
+                                      int::select(heap,
+                                                  self,
+                                                  Account::$withdrawDaily),
+                                      withdrawDaily8_oldVal,
+                                      int::select(heap,
+                                                  self,
+                                                  Account::$withdrawHourly),
+                                      withdrawHourly4_oldVal)
+          & x = x_old)
+}
+
+\proof {
+(keyLog "0" (keyUser "hanna" ) (keyVersion "86dcf4d61c2c8399f1b845e6e7a4ac42d600668d"))
+(keyLog "1" (keyUser "hanna" ) (keyVersion "86dcf4d61c2c8399f1b845e6e7a4ac42d600668d"))
+
+(autoModeTime "427")
+
+(branch "dummy ID"
+ (builtin "One Step Simplification" (formula "1"))
+(rule "impRight" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "notLeft" (formula "3"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "eqSymm" (formula "9") (term "1,0,1"))
+(rule "polySimp_elimNeg" (formula "9") (term "3,0,0,0,1"))
+(rule "polySimp_elimSub" (formula "3") (term "1"))
+(rule "withdrawChangedUndoResult" (formula "9") (term "1,0,0,1"))
+ (builtin "One Step Simplification" (formula "9"))
+(rule "balanceChangedResult" (formula "9") (term "0,0,0,1"))
+ (builtin "One Step Simplification" (formula "9"))
+ (builtin "Use Operation Contract" (formula "9") (newnames "heapBefore_undoUpdate,result_undoUpdate,exc,heapAfter_undoUpdate,anon_heap_undoUpdate") (contract "Account[Account::undoUpdate(int)].JML normal_behavior operation contract.0") (modality "diamond"))
+(branch "Post (undoUpdate)"
+    (builtin "One Step Simplification" (formula "9"))
+    (builtin "One Step Simplification" (formula "11"))
+   (rule "andLeft" (formula "9"))
+   (rule "andLeft" (formula "10"))
+   (rule "andLeft" (formula "11"))
+   (rule "andLeft" (formula "11"))
+   (rule "andLeft" (formula "11"))
+   (rule "andLeft" (formula "11"))
+   (rule "polySimp_elimNeg" (formula "12") (term "1,1,1"))
+   (rule "polySimp_addComm0" (formula "12") (term "1,1"))
+   (rule "assignment" (formula "16") (term "1"))
+    (builtin "One Step Simplification" (formula "16"))
+   (rule "applyEq" (formula "11") (term "1,1") (ifseqformula "3"))
+   (rule "applyEq" (formula "12") (term "1,1,1") (ifseqformula "3"))
+   (rule "polySimp_addAssoc" (formula "12") (term "1,1"))
+   (rule "polySimp_addComm0" (formula "12") (term "0,1,1"))
+   (rule "polySimp_pullOutFactor0b" (formula "12") (term "1,1"))
+   (rule "add_literals" (formula "12") (term "1,1,1,1"))
+   (rule "pullOutSelect" (formula "13") (term "1") (inst "selectSK=Account_OVERDRAFT_LIMIT_0"))
+   (rule "simplifySelectOfAnonEQ" (formula "13") (ifseqformula "9"))
+    (builtin "One Step Simplification" (formula "13") (ifInst ""  (formula "16")) (ifInst ""  (formula "4")))
+   (rule "elementOfSingleton" (formula "13") (term "0,0"))
+    (builtin "One Step Simplification" (formula "13"))
+   (rule "applyEqReverse" (formula "14") (term "1") (ifseqformula "13"))
+   (rule "hideAuxiliaryEq" (formula "13"))
+   (rule "pullOutSelect" (formula "13") (term "0") (inst "selectSK=Account_balance_0"))
+   (rule "applyEq" (formula "12") (term "0,1") (ifseqformula "13"))
+   (rule "applyEq" (formula "11") (term "0,1") (ifseqformula "13"))
+   (rule "simplifySelectOfAnonEQ" (formula "13") (ifseqformula "9"))
+    (builtin "One Step Simplification" (formula "13") (ifInst ""  (formula "16")) (ifInst ""  (formula "4")))
+   (rule "polySimp_homoEq" (formula "12") (term "1"))
+   (rule "polySimp_homoEq" (formula "11") (term "1"))
+   (rule "polySimp_addComm1" (formula "12") (term "0,1"))
+   (rule "polySimp_addComm1" (formula "11") (term "0,1"))
+   (rule "polySimp_addComm0" (formula "12") (term "0,0,1"))
+   (rule "polySimp_addComm0" (formula "11") (term "0,0,1"))
+   (rule "elementOfSingleton" (formula "13") (term "0,0"))
+    (builtin "One Step Simplification" (formula "13"))
+   (rule "applyEqReverse" (formula "11") (term "0,0,0,0,1") (ifseqformula "13"))
+   (rule "applyEqReverse" (formula "14") (term "0") (ifseqformula "13"))
+   (rule "applyEqReverse" (formula "12") (term "0,0,0,0,1") (ifseqformula "13"))
+   (rule "hideAuxiliaryEq" (formula "13"))
+   (rule "polySimp_addComm0" (formula "11") (term "0,0,1"))
+   (rule "polySimp_addComm0" (formula "12") (term "0,0,1"))
+   (rule "polySimp_addComm1" (formula "11") (term "0,1"))
+   (rule "polySimp_addComm1" (formula "12") (term "0,1"))
+   (rule "polySimp_sepNegMonomial" (formula "11") (term "1"))
+   (rule "polySimp_mulLiterals" (formula "11") (term "0,1"))
+   (rule "polySimp_elimOne" (formula "11") (term "0,1"))
+   (rule "polySimp_sepNegMonomial" (formula "12") (term "1"))
+   (rule "polySimp_mulLiterals" (formula "12") (term "0,1"))
+   (rule "polySimp_elimOne" (formula "12") (term "0,1"))
+   (rule "emptyModality" (formula "16") (term "1"))
+    (builtin "One Step Simplification" (formula "16"))
+   (rule "replaceKnownSelect_taclet0_2" (formula "16") (term "0,1,0,0"))
+   (rule "replaceKnownSelect_taclet0_2" (formula "16") (term "0,1,1,0"))
+   (rule "replaceKnownAuxiliaryConstant_taclet0_3" (formula "16") (term "0,1,0,0"))
+   (rule "replaceKnownAuxiliaryConstant_taclet0_3" (formula "16") (term "0,1,1,0"))
+   (rule "pullOutSelect" (formula "16") (term "0,1,0,1") (inst "selectSK=Account_withdrawDaily_0"))
+   (rule "applyEq" (formula "17") (term "0,1,1,1") (ifseqformula "1"))
+   (rule "simplifySelectOfAnonEQ" (formula "1") (ifseqformula "10"))
+    (builtin "One Step Simplification" (formula "1") (ifInst ""  (formula "16")) (ifInst ""  (formula "5")))
+   (rule "eqSymm" (formula "17") (term "1,0,1"))
+   (rule "elementOfSingleton" (formula "1") (term "0,0"))
+    (builtin "One Step Simplification" (formula "1"))
+   (rule "applyEqReverse" (formula "17") (term "1,1,0,1") (ifseqformula "1"))
+   (rule "applyEqReverse" (formula "17") (term "0,1,1,1") (ifseqformula "1"))
+   (rule "hideAuxiliaryEq" (formula "1"))
+   (rule "eqSymm" (formula "16") (term "1,0,1"))
+   (rule "replace_known_left" (formula "16") (term "1,1,1") (ifseqformula "1"))
+    (builtin "One Step Simplification" (formula "16"))
+   (rule "cut_direct" (formula "11") (term "0,0"))
+   (branch "CUT: result_undoUpdate = TRUE TRUE"
+       (builtin "One Step Simplification" (formula "12"))
+      (rule "true_left" (formula "12"))
+      (rule "replace_known_left" (formula "12") (term "0") (ifseqformula "11"))
+       (builtin "One Step Simplification" (formula "12"))
+      (rule "replace_known_left" (formula "16") (term "0,0,0,0") (ifseqformula "11"))
+       (builtin "One Step Simplification" (formula "16") (ifInst ""  (formula "11")) (ifInst ""  (formula "11")))
+      (rule "applyEq" (formula "13") (term "0") (ifseqformula "12"))
+      (rule "inEqSimp_commuteGeq" (formula "13"))
+      (rule "applyEq" (formula "16") (term "0") (ifseqformula "12"))
+      (rule "polySimp_homoEq" (formula "16"))
+      (rule "polySimp_mulComm0" (formula "16") (term "1,0"))
+      (rule "polySimp_rightDist" (formula "16") (term "1,0"))
+      (rule "polySimp_mulLiterals" (formula "16") (term "1,1,0"))
+      (rule "polySimp_mulComm0" (formula "16") (term "0,1,0"))
+      (rule "polySimp_addAssoc" (formula "16") (term "0"))
+      (rule "polySimp_addComm1" (formula "16") (term "0,0"))
+      (rule "polySimp_pullOutFactor0b" (formula "16") (term "0"))
+      (rule "add_literals" (formula "16") (term "1,1,0"))
+      (rule "polySimp_pullOutFactor1" (formula "16") (term "0,0"))
+      (rule "add_literals" (formula "16") (term "1,0,0"))
+      (rule "times_zero_1" (formula "16") (term "0,0"))
+      (rule "add_zero_left" (formula "16") (term "0"))
+      (rule "polySimp_elimOne" (formula "16") (term "0"))
+       (opengoal " geq(int::select(heap, self, Account::$withdrawDaily),      withdrawDaily8_oldVal),  geq(int::select(heap, self, Account::$withdrawHourly),      withdrawHourly4_oldVal),    int::select(heap, self, Account::$balance)  = add(balance7_oldVal, mul(x, Z(neglit(1(#))))),    boolean::select(heap,                    self,                    java.lang.Object::<created>)  = TRUE,  Account::exactInstance(self) = TRUE,  java.lang.Object::<inv>(heap, self),  wellFormed(heap),  wellFormed(anon_heap_undoUpdate<<anonHeapFunction>>),  (  anon(heap,          singleton(self, Account::$balance),          anon_heap_undoUpdate<<anonHeapFunction>>)   = heapAfter_undoUpdate)<<origin(\"assignable @ file Account.java @ line 28\",\"[]\")>>,  (exc = null)<<origin(\"<none> (implicit)\",\"[ensures @ file Account.java @ line 27, ensures (implicit)]\")>>,  result_undoUpdate = TRUE,  (  int::select(anon_heap_undoUpdate<<anonHeapFunction>>,                 self,                 Account::$balance)   = add(balance7_oldVal, mul(x, Z(neglit(2(#))))))<<origin(\"ensures @ file Account.java @ line 27\",\"[]\")>>,  leq(int::select(heap, self, Account::$OVERDRAFT_LIMIT),      add(balance7_oldVal, mul(x, Z(neglit(2(#))))))<<origin(\"ensures @ file Account.java @ line 27\",\"[]\")>>,  java.lang.Object::<inv>(heapAfter_undoUpdate, self) ==> self = null, x = Z(0(#))")
+   )
+   (branch "CUT: result_undoUpdate = TRUE FALSE"
+       (builtin "One Step Simplification" (formula "11"))
+      (rule "replace_known_right" (formula "12") (term "0") (ifseqformula "15"))
+       (builtin "One Step Simplification" (formula "12"))
+      (rule "true_left" (formula "12"))
+      (rule "replace_known_right" (formula "16") (term "0,0,1") (ifseqformula "14"))
+       (builtin "One Step Simplification" (formula "16") (ifInst ""  (formula "14")) (ifInst ""  (formula "14")) (ifInst ""  (formula "11")))
+      (rule "applyEq" (formula "12") (term "0") (ifseqformula "11"))
+      (rule "inEqSimp_commuteGeq" (formula "12"))
+      (rule "applyEq" (formula "16") (term "0,0") (ifseqformula "11"))
+      (rule "polySimp_homoEq" (formula "16") (term "0"))
+      (rule "polySimp_mulComm0" (formula "16") (term "1,0,0"))
+      (rule "polySimp_rightDist" (formula "16") (term "1,0,0"))
+      (rule "polySimp_mulLiterals" (formula "16") (term "1,1,0,0"))
+      (rule "polySimp_elimOne" (formula "16") (term "1,1,0,0"))
+      (rule "polySimp_mulComm0" (formula "16") (term "0,1,0,0"))
+      (rule "polySimp_addAssoc" (formula "16") (term "0,0"))
+      (rule "polySimp_pullOutFactor1" (formula "16") (term "0,0,0"))
+      (rule "add_literals" (formula "16") (term "1,0,0,0"))
+      (rule "times_zero_1" (formula "16") (term "0,0,0"))
+      (rule "add_zero_left" (formula "16") (term "0,0"))
+      (rule "cut_direct" (formula "16") (term "0"))
+      (branch "CUT: x = 0 TRUE"
+          (builtin "One Step Simplification" (formula "17"))
+         (rule "applyEq" (formula "13") (term "0,1,1") (ifseqformula "1"))
+         (rule "mul_literals" (formula "13") (term "1,1"))
+         (rule "add_zero_right" (formula "13") (term "1"))
+         (rule "applyEq" (formula "12") (term "0,1,1") (ifseqformula "1"))
+         (rule "mul_literals" (formula "12") (term "1,1"))
+         (rule "add_zero_right" (formula "12") (term "1"))
+         (rule "applyEq" (formula "4") (term "0,1,1") (ifseqformula "1"))
+         (rule "mul_literals" (formula "4") (term "1,1"))
+         (rule "add_zero_right" (formula "4") (term "1"))
+         (rule "inEqSimp_strengthen1" (formula "2") (ifseqformula "17"))
+         (rule "inEqSimp_contradEq7" (formula "17") (ifseqformula "2"))
+         (rule "polySimp_mulComm0" (formula "17") (term "1,0,0"))
+         (rule "polySimp_pullOutFactor1b" (formula "17") (term "0,0"))
+         (rule "add_literals" (formula "17") (term "1,1,0,0"))
+         (rule "times_zero_1" (formula "17") (term "1,0,0"))
+         (rule "add_zero_right" (formula "17") (term "0,0"))
+         (rule "leq_literals" (formula "17") (term "0"))
+          (builtin "One Step Simplification" (formula "17"))
+         (rule "false_right" (formula "17"))
+          (opengoal " x = Z(0(#)),  geq(int::select(heap, self, Account::$withdrawDaily),      add(Z(1(#)), withdrawDaily8_oldVal)),  geq(int::select(heap, self, Account::$withdrawHourly),      withdrawHourly4_oldVal),    int::select(heap, self, Account::$balance)  = balance7_oldVal,    boolean::select(heap,                    self,                    java.lang.Object::<created>)  = TRUE,  Account::exactInstance(self) = TRUE,  java.lang.Object::<inv>(heap, self),  wellFormed(heap),  wellFormed(anon_heap_undoUpdate<<anonHeapFunction>>),  (  anon(heap,          singleton(self, Account::$balance),          anon_heap_undoUpdate<<anonHeapFunction>>)   = heapAfter_undoUpdate)<<origin(\"assignable @ file Account.java @ line 28\",\"[]\")>>,  (exc = null)<<origin(\"<none> (implicit)\",\"[ensures @ file Account.java @ line 27, ensures (implicit)]\")>>,  (  int::select(anon_heap_undoUpdate<<anonHeapFunction>>,                 self,                 Account::$balance)   = balance7_oldVal)<<origin(\"ensures @ file Account.java @ line 27\",\"[]\")>>,  leq(int::select(heap, self, Account::$OVERDRAFT_LIMIT),      balance7_oldVal)<<origin(\"ensures @ file Account.java @ line 27\",\"[]\")>>,  java.lang.Object::<inv>(heapAfter_undoUpdate, self) ==> result_undoUpdate = TRUE, self = null")
+      )
+      (branch "CUT: x = 0 FALSE"
+          (builtin "One Step Simplification" (formula "17"))
+         (rule "false_right" (formula "17"))
+          (opengoal " geq(int::select(heap, self, Account::$withdrawDaily),      withdrawDaily8_oldVal),  geq(int::select(heap, self, Account::$withdrawHourly),      withdrawHourly4_oldVal),    int::select(heap, self, Account::$balance)  = add(balance7_oldVal, mul(x, Z(neglit(1(#))))),    boolean::select(heap,                    self,                    java.lang.Object::<created>)  = TRUE,  Account::exactInstance(self) = TRUE,  java.lang.Object::<inv>(heap, self),  wellFormed(heap),  wellFormed(anon_heap_undoUpdate<<anonHeapFunction>>),  (  anon(heap,          singleton(self, Account::$balance),          anon_heap_undoUpdate<<anonHeapFunction>>)   = heapAfter_undoUpdate)<<origin(\"assignable @ file Account.java @ line 28\",\"[]\")>>,  (exc = null)<<origin(\"<none> (implicit)\",\"[ensures @ file Account.java @ line 27, ensures (implicit)]\")>>,  (  int::select(anon_heap_undoUpdate<<anonHeapFunction>>,                 self,                 Account::$balance)   = add(balance7_oldVal, mul(x, Z(neglit(1(#))))))<<origin(\"ensures @ file Account.java @ line 27\",\"[]\")>>,  leq(int::select(heap, self, Account::$OVERDRAFT_LIMIT),      add(balance7_oldVal, mul(x, Z(neglit(1(#))))))<<origin(\"ensures @ file Account.java @ line 27\",\"[]\")>>,  java.lang.Object::<inv>(heapAfter_undoUpdate, self) ==> result_undoUpdate = TRUE, self = null, x = Z(0(#))")
+      )
+   )
+)
+(branch "Exceptional Post (undoUpdate)"
+    (builtin "One Step Simplification" (formula "11"))
+    (builtin "One Step Simplification" (formula "9"))
+   (rule "andLeft" (formula "9"))
+   (rule "andLeft" (formula "10"))
+   (rule "andLeft" (formula "11"))
+   (rule "andLeft" (formula "10"))
+   (rule "andLeft" (formula "12"))
+   (rule "notLeft" (formula "10"))
+   (rule "close" (formula "14") (ifseqformula "13"))
+)
+(branch "Pre (undoUpdate)"
+    (builtin "One Step Simplification" (formula "9") (ifInst ""  (formula "6")) (ifInst ""  (formula "7")) (ifInst ""  (formula "4")))
+   (rule "closeTrue" (formula "9"))
+)
+(branch "Null reference (self = null)"
+    (builtin "One Step Simplification" (formula "9") (ifInst ""  (formula "8")))
+   (rule "closeTrue" (formula "9"))
+)
+)
+}

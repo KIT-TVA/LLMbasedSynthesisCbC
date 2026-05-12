@@ -1,0 +1,1 @@
+self.withdrawHourly = newWithdrawHourly; self.withdrawDaily = newWithdrawDaily; ret = self.original_update(x);

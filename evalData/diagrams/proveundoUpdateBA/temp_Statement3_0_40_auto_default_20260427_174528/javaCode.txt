@@ -1,0 +1,1 @@
+if (newBalance >= self.OVERDRAFT_LIMIT) { self.balance = newBalance; ret = true; } else { ret = false; }

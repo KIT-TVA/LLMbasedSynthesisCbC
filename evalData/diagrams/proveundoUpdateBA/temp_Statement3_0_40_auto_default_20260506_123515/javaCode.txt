@@ -1,0 +1,8 @@
+public boolean undoUpdate(int x) {
+            int newBalance = balance - x;
+            if (newBalance < OVERDRAFT_LIMIT) {
+                return false;
+            }
+            balance = newBalance;
+            return true;
+        }

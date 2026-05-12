@@ -1,0 +1,14 @@
+while (i < data.length) {
+                j = data.length-2;
+                while (j>=i) {
+                    if (data[j] < data[j+1]) {
+                        tmp = data[j];
+                        data[j] = data[j+1];
+                        data[j+1] = tmp;
+                    } else if (data[j] >= data[j+1]) {
+                        ;
+                    }
+                    j--;
+                }
+                i++;
+            }

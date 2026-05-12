@@ -1,0 +1,4 @@
+['start', 'setup', 'extract', 'read_vars', 'prep_prompt', 'start_synth', 'end_synth', 'splice', 'verify', 'done']
+[0, 2, 2, 3, 3, 1851, 1853, 21344]
+[2, 0, 1, 0, 1848, 2, 19491]
+{'provider': 'anthropic', 'model': 'claude-opus-4-7'}

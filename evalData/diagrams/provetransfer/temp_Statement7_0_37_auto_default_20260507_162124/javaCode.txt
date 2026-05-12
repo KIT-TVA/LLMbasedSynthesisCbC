@@ -1,0 +1,1 @@
+ret = self.source.update(-amount); if (ret) { ret = self.destination.update(amount); if (!ret) { self.source.undoUpdate(-amount); } }

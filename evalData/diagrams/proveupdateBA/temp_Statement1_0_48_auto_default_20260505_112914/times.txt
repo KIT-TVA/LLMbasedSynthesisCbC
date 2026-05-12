@@ -1,0 +1,4 @@
+['start', 'setup', 'extract', 'read_vars', 'prep_prompt', 'start_synth', 'end_synth', 'splice', 'verify', 'done']
+[0, 10, 10, 11, 11, 41817, 41820, 63576]
+[10, 0, 1, 0, 41806, 3, 21756]
+{'provider': 'anthropic', 'model': 'deepseek-v4-pro'}

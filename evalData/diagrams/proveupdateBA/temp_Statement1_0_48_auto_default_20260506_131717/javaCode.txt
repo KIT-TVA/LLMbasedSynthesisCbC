@@ -1,0 +1,4 @@
+public boolean update(int x) {
+        int newBalance = balance + x;
+        ...
+    }

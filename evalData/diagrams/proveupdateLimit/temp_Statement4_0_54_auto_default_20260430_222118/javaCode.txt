@@ -1,0 +1,1 @@
+self.withdrawHourly = withdrawHourly4_oldVal; self.withdrawDaily = withdrawDaily8_oldVal; self.balance = balance7_oldVal + x;

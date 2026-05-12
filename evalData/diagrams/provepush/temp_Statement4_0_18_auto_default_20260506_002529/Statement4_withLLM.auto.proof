@@ -1,0 +1,469 @@
+\profile "Java Profile";
+
+\settings {
+"#Proof-Settings-Config-File
+#Wed May 06 00:26:17 CEST 2026
+[Choice]DefaultChoices=JavaCard-JavaCard\\:off, Strings-Strings\\:on, assertions-assertions\\:safe, bigint-bigint\\:on, floatRules-floatRules\\:strictfpOnly, initialisation-initialisation\\:disableStaticInitialisation, intRules-intRules\\:arithmeticSemanticsIgnoringOF, integerSimplificationRules-integerSimplificationRules\\:full, javaLoopTreatment-javaLoopTreatment\\:efficient, mergeGenerateIsWeakeningGoal-mergeGenerateIsWeakeningGoal\\:off, methodExpansion-methodExpansion\\:modularOnly, modelFields-modelFields\\:treatAsAxiom, moreSeqRules-moreSeqRules\\:off, permissions-permissions\\:off, programRules-programRules\\:Java, reach-reach\\:on, runtimeExceptions-runtimeExceptions\\:ban, sequences-sequences\\:on, wdChecks-wdChecks\\:off, wdOperator-wdOperator\\:L
+[Labels]UseOriginLabels=true
+[SMTSettings]SelectedTaclets=
+[SMTSettings]UseBuiltUniqueness=false
+[SMTSettings]explicitTypeHierarchy=false
+[SMTSettings]instantiateHierarchyAssumptions=true
+[SMTSettings]integersMaximum=2147483645
+[SMTSettings]integersMinimum=-2147483645
+[SMTSettings]invariantForall=false
+[SMTSettings]maxGenericSorts=2
+[SMTSettings]useConstantsForBigOrSmallIntegers=true
+[SMTSettings]useUninterpretedMultiplication=true
+[StrategyProperty]AUTO_INDUCTION_OPTIONS_KEY=AUTO_INDUCTION_OFF
+[StrategyProperty]BLOCK_OPTIONS_KEY=BLOCK_CONTRACT_INTERNAL
+[StrategyProperty]CLASS_AXIOM_OPTIONS_KEY=CLASS_AXIOM_FREE
+[StrategyProperty]DEP_OPTIONS_KEY=DEP_ON
+[StrategyProperty]INF_FLOW_CHECK_PROPERTY=INF_FLOW_CHECK_FALSE
+[StrategyProperty]LOOP_OPTIONS_KEY=LOOP_SCOPE_INV_TACLET
+[StrategyProperty]METHOD_OPTIONS_KEY=METHOD_CONTRACT
+[StrategyProperty]MPS_OPTIONS_KEY=MPS_MERGE
+[StrategyProperty]NON_LIN_ARITH_OPTIONS_KEY=NON_LIN_ARITH_NONE
+[StrategyProperty]OSS_OPTIONS_KEY=OSS_ON
+[StrategyProperty]QUANTIFIERS_OPTIONS_KEY=QUANTIFIERS_NON_SPLITTING_WITH_PROGS
+[StrategyProperty]QUERYAXIOM_OPTIONS_KEY=QUERYAXIOM_ON
+[StrategyProperty]QUERY_NEW_OPTIONS_KEY=QUERY_OFF
+[StrategyProperty]SPLITTING_OPTIONS_KEY=SPLITTING_DELAYED
+[StrategyProperty]STOPMODE_OPTIONS_KEY=STOPMODE_DEFAULT
+[StrategyProperty]SYMBOLIC_EXECUTION_ALIAS_CHECK_OPTIONS_KEY=SYMBOLIC_EXECUTION_ALIAS_CHECK_NEVER
+[StrategyProperty]SYMBOLIC_EXECUTION_NON_EXECUTION_BRANCH_HIDING_OPTIONS_KEY=SYMBOLIC_EXECUTION_NON_EXECUTION_BRANCH_HIDING_OFF
+[StrategyProperty]USER_TACLETS_OPTIONS_KEY1=USER_TACLETS_OFF
+[StrategyProperty]USER_TACLETS_OPTIONS_KEY2=USER_TACLETS_OFF
+[StrategyProperty]USER_TACLETS_OPTIONS_KEY3=USER_TACLETS_OFF
+[StrategyProperty]VBT_PHASE=VBT_SYM_EX
+[Strategy]ActiveStrategy=JavaCardDLStrategy
+[Strategy]MaximumNumberOfAutomaticApplications=10000
+[Strategy]Timeout=-1
+"
+}
+
+\javaSource "C:/Users/hanna/OneDrive/Dokumente/CorCAInS/LLMSynthesisPipeline/evalData_noPredicates";
+//statementid:{b7c5390b-e57e-4248-9ffa-b621fc1ead52};
+//mutable:{tmp,i};
+//isLoopUpdate:{true};
+\include "helper.key";
+\programVariables {
+int i;
+int[] tmp;
+int newTop;
+int[] data;
+int newTop_old;
+int[] data_old;
+int[] data1_oldVal;
+IntList self;
+Heap heapAtPre;
+}
+\problem {
+     length(tmp) = add(length(data), Z(1(#)))
+   &   int::select(heap,
+                   tmp,
+                   arr(sub(length(tmp), Z(1(#)))))
+     = newTop
+   & \forall int j;
+       (   leq(Z(0(#)), j) & lt(j, i)
+        ->   int::select(heap, data, arr(j))
+           = int::select(heap, tmp, arr(j)))
+   & lt(i, length(data))
+   & !data = null
+   & geq(length(data), Z(0(#)))
+   & geq(i, Z(0(#)))
+   & data1_oldVal = data
+   & !tmp = null
+   &   boolean::select(heap,
+                       tmp,
+                       java.lang.Object::<created>)
+     = TRUE
+   &   boolean::select(heap,
+                       data,
+                       java.lang.Object::<created>)
+     = TRUE
+   &   boolean::select(heap,
+                       tmp,
+                       java.lang.Object::<created>)
+     = TRUE
+   &   boolean::select(heap,
+                       data,
+                       java.lang.Object::<created>)
+     = TRUE
+   &   boolean::select(heap,
+                       data_old,
+                       java.lang.Object::<created>)
+     = TRUE
+   &   boolean::select(heap,
+                       self,
+                       java.lang.Object::<created>)
+     = TRUE
+   & IntList::exactInstance(self) = TRUE
+   & !self = null
+   & java.lang.Object::<inv>(heap, self)
+   & wellFormed(heap)
+-> {heapAtPre:=heap
+    || newTop_old:=newTop
+    || data_old:=data}
+     \<{
+       tmp[i] = data[i];
+       i = i + 1;
+     }\> (  length(tmp) = add(length(data), Z(1(#)))
+          &   int::select(heap,
+                          tmp,
+                          arr(sub(length(tmp), Z(1(#)))))
+            = newTop
+          & \forall int j;
+              (   leq(Z(0(#)), j) & lt(j, i)
+               ->   int::select(heap, data, arr(j))
+                  = int::select(heap, tmp, arr(j)))
+          & newTop = newTop_old
+          & data = data_old)
+}
+
+\proof {
+(keyLog "0" (keyUser "hanna" ) (keyVersion "86dcf4d61c2c8399f1b845e6e7a4ac42d600668d"))
+(keyLog "1" (keyUser "hanna" ) (keyVersion "86dcf4d61c2c8399f1b845e6e7a4ac42d600668d"))
+
+(autoModeTime "630")
+
+(branch "dummy ID"
+ (builtin "One Step Simplification" (formula "1"))
+(rule "impRight" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "notLeft" (formula "3"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "notLeft" (formula "2"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "notLeft" (formula "3"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "eqSymm" (formula "18") (term "1,0,1,0,0,0,1"))
+(rule "eqSymm" (formula "18") (term "1,0,0,1"))
+(rule "eqSymm" (formula "18") (term "1,0,1"))
+(rule "eqSymm" (formula "3") (term "1,0"))
+(rule "polySimp_elimSub" (formula "18") (term "0,2,0,1,0,0,0,0,1"))
+(rule "mul_literals" (formula "18") (term "1,0,2,0,1,0,0,0,0,1"))
+(rule "polySimp_elimSub" (formula "2") (term "0,2,0"))
+(rule "mul_literals" (formula "2") (term "1,0,2,0"))
+(rule "polySimp_addComm0" (formula "18") (term "1,0,0,0,0,0,1"))
+(rule "polySimp_addComm0" (formula "1") (term "1"))
+(rule "polySimp_addComm0" (formula "18") (term "0,2,0,1,0,0,0,0,1"))
+(rule "polySimp_addComm0" (formula "2") (term "0,2,0"))
+(rule "inEqSimp_ltToLeq" (formula "18") (term "1,0,0,1,0,0,0,1"))
+(rule "polySimp_mulComm0" (formula "18") (term "1,0,0,1,0,0,1,0,0,0,1"))
+(rule "inEqSimp_ltToLeq" (formula "4"))
+(rule "polySimp_mulComm0" (formula "4") (term "1,0,0"))
+(rule "polySimp_addComm1" (formula "4") (term "0"))
+(rule "inEqSimp_ltToLeq" (formula "3") (term "1,0,0"))
+(rule "polySimp_mulComm0" (formula "3") (term "1,0,0,1,0,0"))
+(rule "inEqSimp_commuteLeq" (formula "18") (term "0,0,0,1,0,0,0,1"))
+(rule "inEqSimp_commuteLeq" (formula "3") (term "0,0,0"))
+(rule "eval_order_array_access3" (formula "18") (term "1") (inst "#v1=i_2") (inst "#v2=i_1") (inst "#v0=i_arr"))
+(rule "variableDeclarationAssign" (formula "18") (term "1"))
+(rule "variableDeclaration" (formula "18") (term "1") (newnames "i_arr"))
+(rule "assignment" (formula "18") (term "1"))
+ (builtin "One Step Simplification" (formula "18"))
+(rule "variableDeclarationAssign" (formula "18") (term "1"))
+(rule "variableDeclaration" (formula "18") (term "1") (newnames "i_1"))
+(rule "assignment" (formula "18") (term "1"))
+ (builtin "One Step Simplification" (formula "18"))
+(rule "variableDeclarationAssign" (formula "18") (term "1"))
+(rule "variableDeclaration" (formula "18") (term "1") (newnames "i_2"))
+(rule "assignment_array2" (formula "18"))
+(branch "Normal Execution (data != null)"
+    (builtin "One Step Simplification" (formula "18"))
+   (rule "assignment_to_primitive_array_component" (formula "18"))
+   (branch "Normal Execution (i_arr != null)"
+       (builtin "One Step Simplification" (formula "18"))
+      (rule "applyEq" (formula "2") (term "1,0,2,0") (ifseqformula "1"))
+      (rule "polySimp_addAssoc" (formula "2") (term "0,2,0"))
+      (rule "add_literals" (formula "2") (term "0,0,2,0"))
+      (rule "add_zero_left" (formula "2") (term "0,2,0"))
+      (rule "inEqSimp_sepNegMonomial0" (formula "4"))
+      (rule "polySimp_mulLiterals" (formula "4") (term "0"))
+      (rule "polySimp_elimOne" (formula "4") (term "0"))
+      (rule "inEqSimp_sepPosMonomial0" (formula "3") (term "1,0,0"))
+      (rule "polySimp_mulComm0" (formula "3") (term "1,1,0,0"))
+      (rule "polySimp_rightDist" (formula "3") (term "1,1,0,0"))
+      (rule "mul_literals" (formula "3") (term "0,1,1,0,0"))
+      (rule "polySimp_mulLiterals" (formula "3") (term "1,1,1,0,0"))
+      (rule "polySimp_elimOne" (formula "3") (term "1,1,1,0,0"))
+      (rule "inEqSimp_sepPosMonomial0" (formula "18") (term "1,0,0,1,0,0,0,1"))
+      (rule "polySimp_mulComm0" (formula "18") (term "1,1,0,0,1,0,0,0,1"))
+      (rule "polySimp_rightDist" (formula "18") (term "1,1,0,0,1,0,0,0,1"))
+      (rule "mul_literals" (formula "18") (term "0,1,1,0,0,1,0,0,0,1"))
+      (rule "polySimp_mulLiterals" (formula "18") (term "1,1,1,0,0,1,0,0,0,1"))
+      (rule "polySimp_elimOne" (formula "18") (term "1,1,1,0,0,1,0,0,0,1"))
+      (rule "nnf_imp2or" (formula "3") (term "0"))
+      (rule "nnf_notAnd" (formula "3") (term "0,0"))
+      (rule "inEqSimp_notGeq" (formula "3") (term "0,0,0"))
+      (rule "times_zero_1" (formula "3") (term "1,0,0,0,0,0"))
+      (rule "add_zero_right" (formula "3") (term "0,0,0,0,0"))
+      (rule "inEqSimp_sepPosMonomial0" (formula "3") (term "0,0,0"))
+      (rule "mul_literals" (formula "3") (term "1,0,0,0"))
+      (rule "inEqSimp_notLeq" (formula "3") (term "1,0,0"))
+      (rule "polySimp_rightDist" (formula "3") (term "1,0,0,1,0,0"))
+      (rule "mul_literals" (formula "3") (term "0,1,0,0,1,0,0"))
+      (rule "polySimp_addAssoc" (formula "3") (term "0,0,1,0,0"))
+      (rule "add_literals" (formula "3") (term "0,0,0,1,0,0"))
+      (rule "add_zero_left" (formula "3") (term "0,0,1,0,0"))
+      (rule "inEqSimp_sepPosMonomial1" (formula "3") (term "1,0,0"))
+      (rule "polySimp_mulLiterals" (formula "3") (term "1,1,0,0"))
+      (rule "polySimp_elimOne" (formula "3") (term "1,1,0,0"))
+      (rule "nnf_imp2or" (formula "18") (term "0,1,0,0,0,1"))
+      (rule "nnf_notAnd" (formula "18") (term "0,0,1,0,0,0,1"))
+      (rule "inEqSimp_notGeq" (formula "18") (term "0,0,0,1,0,0,0,1"))
+      (rule "times_zero_1" (formula "18") (term "1,0,0,0,0,0,1,0,0,0,1"))
+      (rule "add_literals" (formula "18") (term "0,0,0,0,0,1,0,0,0,1"))
+      (rule "inEqSimp_sepPosMonomial0" (formula "18") (term "0,0,0,1,0,0,0,1"))
+      (rule "mul_literals" (formula "18") (term "1,0,0,0,1,0,0,0,1"))
+      (rule "inEqSimp_notLeq" (formula "18") (term "1,0,0,1,0,0,0,1"))
+      (rule "polySimp_rightDist" (formula "18") (term "1,0,0,1,0,0,1,0,0,0,1"))
+      (rule "mul_literals" (formula "18") (term "0,1,0,0,1,0,0,1,0,0,0,1"))
+      (rule "polySimp_addAssoc" (formula "18") (term "0,0,1,0,0,1,0,0,0,1"))
+      (rule "add_literals" (formula "18") (term "0,0,0,1,0,0,1,0,0,0,1"))
+      (rule "add_zero_left" (formula "18") (term "0,0,1,0,0,1,0,0,0,1"))
+      (rule "inEqSimp_sepPosMonomial1" (formula "18") (term "1,0,0,1,0,0,0,1"))
+      (rule "polySimp_mulLiterals" (formula "18") (term "1,1,0,0,1,0,0,0,1"))
+      (rule "polySimp_elimOne" (formula "18") (term "1,1,0,0,1,0,0,0,1"))
+      (rule "assignmentAdditionInt" (formula "18") (term "1"))
+       (builtin "One Step Simplification" (formula "18"))
+      (rule "translateJavaAddInt" (formula "18") (term "0,1,0"))
+      (rule "polySimp_addComm0" (formula "18") (term "0,1,0"))
+      (rule "emptyModality" (formula "18") (term "1"))
+       (builtin "One Step Simplification" (formula "18") (ifInst ""  (formula "1")))
+      (rule "applyEq" (formula "18") (term "1,0,2,0,0") (ifseqformula "1"))
+      (rule "polySimp_addAssoc" (formula "18") (term "0,2,0,0"))
+      (rule "add_literals" (formula "18") (term "0,0,2,0,0"))
+      (rule "add_zero_left" (formula "18") (term "0,2,0,0"))
+      (rule "pullOutSelect" (formula "18") (term "0,0") (inst "selectSK=arr_0"))
+      (rule "simplifySelectOfStore" (formula "1"))
+       (builtin "One Step Simplification" (formula "1"))
+      (rule "castDel" (formula "1") (term "1,0"))
+      (rule "eqSymm" (formula "19") (term "0"))
+      (rule "eqSymm" (formula "1") (term "0,0"))
+      (rule "applyEq" (formula "1") (term "2,0") (ifseqformula "3"))
+      (rule "inEqSimp_contradEq7" (formula "1") (term "0,0") (ifseqformula "5"))
+      (rule "polySimp_mulComm0" (formula "1") (term "1,0,0,0,0"))
+      (rule "polySimp_pullOutFactor1b" (formula "1") (term "0,0,0,0"))
+      (rule "add_literals" (formula "1") (term "1,1,0,0,0,0"))
+      (rule "times_zero_1" (formula "1") (term "1,0,0,0,0"))
+      (rule "add_zero_right" (formula "1") (term "0,0,0,0"))
+      (rule "leq_literals" (formula "1") (term "0,0,0"))
+       (builtin "One Step Simplification" (formula "1"))
+      (rule "applyEqReverse" (formula "19") (term "1,0") (ifseqformula "1"))
+       (builtin "One Step Simplification" (formula "19"))
+      (rule "allRight" (formula "19") (inst "sk=j_0"))
+      (rule "orRight" (formula "19"))
+      (rule "orRight" (formula "19"))
+      (rule "hideAuxiliaryEq" (formula "1"))
+      (rule "inEqSimp_geqRight" (formula "19"))
+      (rule "polySimp_rightDist" (formula "1") (term "1,0,0"))
+      (rule "mul_literals" (formula "1") (term "0,1,0,0"))
+      (rule "polySimp_addAssoc" (formula "1") (term "0,0"))
+      (rule "add_literals" (formula "1") (term "0,0,0"))
+      (rule "add_zero_left" (formula "1") (term "0,0"))
+      (rule "inEqSimp_leqRight" (formula "19"))
+      (rule "mul_literals" (formula "1") (term "1,0,0"))
+      (rule "add_literals" (formula "1") (term "0,0"))
+      (rule "add_zero_left" (formula "1") (term "0"))
+      (rule "inEqSimp_sepPosMonomial0" (formula "2"))
+      (rule "polySimp_mulLiterals" (formula "2") (term "1"))
+      (rule "polySimp_elimOne" (formula "2") (term "1"))
+      (rule "pullOutSelect" (formula "20") (term "1") (inst "selectSK=arr_1"))
+      (rule "simplifySelectOfStore" (formula "1"))
+       (builtin "One Step Simplification" (formula "1"))
+      (rule "castDel" (formula "1") (term "1,0"))
+      (rule "eqSymm" (formula "1") (term "1,0,0"))
+      (rule "pullOutSelect" (formula "21") (term "0") (inst "selectSK=arr_2"))
+      (rule "simplifySelectOfStore" (formula "1"))
+       (builtin "One Step Simplification" (formula "1"))
+      (rule "castDel" (formula "1") (term "1,0"))
+      (rule "eqSymm" (formula "1") (term "0,0"))
+      (rule "inEqSimp_exactShadow3" (formula "3") (ifseqformula "4"))
+      (rule "times_zero_1" (formula "3") (term "0,0"))
+      (rule "add_zero_left" (formula "3") (term "0"))
+      (rule "arrayLengthIsAnInt" (formula "9") (term "0"))
+       (builtin "One Step Simplification" (formula "9"))
+      (rule "true_left" (formula "9"))
+      (rule "arrayLengthNotNegative" (formula "9") (term "0"))
+      (rule "arrayLengthNotNegative" (formula "5") (term "0"))
+      (rule "applyEq" (formula "5") (term "0") (ifseqformula "6"))
+      (rule "inEqSimp_sepPosMonomial1" (formula "5"))
+      (rule "mul_literals" (formula "5") (term "1"))
+      (rule "inEqSimp_subsumption1" (formula "5") (ifseqformula "10"))
+      (rule "leq_literals" (formula "5") (term "0"))
+       (builtin "One Step Simplification" (formula "5"))
+      (rule "true_left" (formula "5"))
+      (rule "arrayLengthIsAnInt" (formula "5") (term "0"))
+       (builtin "One Step Simplification" (formula "5"))
+      (rule "true_left" (formula "5"))
+      (rule "ifthenelse_split" (formula "1") (term "0"))
+      (branch "j_0 = i TRUE"
+         (rule "applyEqReverse" (formula "23") (term "0") (ifseqformula "2"))
+         (rule "hideAuxiliaryEq" (formula "2"))
+         (rule "replace_known_left" (formula "2") (term "1,0,0") (ifseqformula "1"))
+          (builtin "One Step Simplification" (formula "2"))
+         (rule "applyEq" (formula "2") (term "0,2,2,0") (ifseqformula "1"))
+          (builtin "One Step Simplification" (formula "2") (ifInst ""  (formula "22")))
+         (rule "closeFalse" (formula "2"))
+      )
+      (branch "j_0 = i FALSE"
+         (rule "applyEqReverse" (formula "23") (term "0") (ifseqformula "1"))
+         (rule "hideAuxiliaryEq" (formula "1"))
+         (rule "replace_known_right" (formula "1") (term "1,0,0") (ifseqformula "18"))
+          (builtin "One Step Simplification" (formula "1"))
+         (rule "applyEqReverse" (formula "22") (term "1") (ifseqformula "1"))
+         (rule "hideAuxiliaryEq" (formula "1"))
+         (rule "inEqSimp_strengthen0" (formula "2") (ifseqformula "17"))
+         (rule "inEqSimp_contradEq3" (formula "17") (ifseqformula "2"))
+         (rule "polySimp_mulComm0" (formula "17") (term "1,0,0"))
+         (rule "polySimp_pullOutFactor1b" (formula "17") (term "0,0"))
+         (rule "add_literals" (formula "17") (term "1,1,0,0"))
+         (rule "times_zero_1" (formula "17") (term "1,0,0"))
+         (rule "add_zero_right" (formula "17") (term "0,0"))
+         (rule "qeq_literals" (formula "17") (term "0"))
+          (builtin "One Step Simplification" (formula "17"))
+         (rule "false_right" (formula "17"))
+         (rule "inEqSimp_exactShadow3" (formula "1") (ifseqformula "2"))
+         (rule "mul_literals" (formula "1") (term "0,0"))
+         (rule "add_zero_left" (formula "1") (term "0"))
+         (rule "inEqSimp_sepPosMonomial1" (formula "1"))
+         (rule "mul_literals" (formula "1") (term "1"))
+         (rule "inEqSimp_subsumption1" (formula "9") (ifseqformula "1"))
+         (rule "leq_literals" (formula "9") (term "0"))
+          (builtin "One Step Simplification" (formula "9"))
+         (rule "true_left" (formula "9"))
+         (rule "allLeft" (formula "6") (inst "t=j_0"))
+         (rule "replace_known_right" (formula "6") (term "1") (ifseqformula "21"))
+          (builtin "One Step Simplification" (formula "6"))
+         (rule "inEqSimp_contradInEq0" (formula "6") (term "1") (ifseqformula "3"))
+         (rule "inEqSimp_homoInEq1" (formula "6") (term "0,1"))
+         (rule "polySimp_mulComm0" (formula "6") (term "1,0,0,1"))
+         (rule "polySimp_rightDist" (formula "6") (term "1,0,0,1"))
+         (rule "mul_literals" (formula "6") (term "0,1,0,0,1"))
+         (rule "polySimp_addAssoc" (formula "6") (term "0,0,1"))
+         (rule "polySimp_addComm0" (formula "6") (term "0,0,0,1"))
+         (rule "polySimp_pullOutFactor1b" (formula "6") (term "0,0,1"))
+         (rule "add_literals" (formula "6") (term "1,1,0,0,1"))
+         (rule "times_zero_1" (formula "6") (term "1,0,0,1"))
+         (rule "add_zero_right" (formula "6") (term "0,0,1"))
+         (rule "leq_literals" (formula "6") (term "0,1"))
+          (builtin "One Step Simplification" (formula "6"))
+         (rule "inEqSimp_contradInEq1" (formula "6") (ifseqformula "2"))
+         (rule "qeq_literals" (formula "6") (term "0"))
+          (builtin "One Step Simplification" (formula "6"))
+         (rule "closeFalse" (formula "6"))
+      )
+   )
+   (branch "Null Reference (i_arr = null)"
+      (rule "false_right" (formula "19"))
+       (builtin "One Step Simplification" (formula "1") (ifInst ""  (formula "17")))
+      (rule "closeFalse" (formula "1"))
+   )
+   (branch "Index Out of Bounds (i_arr != null, but i_1 Out of Bounds!)"
+      (rule "false_right" (formula "19"))
+       (builtin "One Step Simplification" (formula "1") (ifInst ""  (formula "17")))
+      (rule "inEqSimp_ltToLeq" (formula "1") (term "1"))
+      (rule "times_zero_1" (formula "1") (term "1,0,0,1"))
+      (rule "add_zero_right" (formula "1") (term "0,0,1"))
+      (rule "applyEq" (formula "1") (term "0,0") (ifseqformula "2"))
+      (rule "inEqSimp_homoInEq0" (formula "1") (term "0"))
+      (rule "polySimp_mulComm0" (formula "1") (term "1,0,0"))
+      (rule "polySimp_rightDist" (formula "1") (term "1,0,0"))
+      (rule "mul_literals" (formula "1") (term "0,1,0,0"))
+      (rule "polySimp_addAssoc" (formula "1") (term "0,0"))
+      (rule "polySimp_addComm0" (formula "1") (term "0,0,0"))
+      (rule "applyEq" (formula "3") (term "1,0,2,0") (ifseqformula "2"))
+      (rule "polySimp_addAssoc" (formula "3") (term "0,2,0"))
+      (rule "add_literals" (formula "3") (term "0,0,2,0"))
+      (rule "add_zero_left" (formula "3") (term "0,2,0"))
+      (rule "inEqSimp_sepNegMonomial0" (formula "5"))
+      (rule "polySimp_mulLiterals" (formula "5") (term "0"))
+      (rule "polySimp_elimOne" (formula "5") (term "0"))
+      (rule "inEqSimp_sepPosMonomial0" (formula "4") (term "1,0,0"))
+      (rule "polySimp_mulComm0" (formula "4") (term "1,1,0,0"))
+      (rule "polySimp_rightDist" (formula "4") (term "1,1,0,0"))
+      (rule "polySimp_mulLiterals" (formula "4") (term "1,1,1,0,0"))
+      (rule "mul_literals" (formula "4") (term "0,1,1,0,0"))
+      (rule "polySimp_elimOne" (formula "4") (term "1,1,1,0,0"))
+      (rule "inEqSimp_sepPosMonomial0" (formula "1") (term "1"))
+      (rule "mul_literals" (formula "1") (term "1,1"))
+      (rule "inEqSimp_sepNegMonomial1" (formula "1") (term "0"))
+      (rule "polySimp_mulLiterals" (formula "1") (term "0,0"))
+      (rule "polySimp_elimOne" (formula "1") (term "0,0"))
+      (rule "inEqSimp_contradInEq1" (formula "1") (term "0") (ifseqformula "5"))
+      (rule "inEqSimp_homoInEq1" (formula "1") (term "0,0"))
+      (rule "polySimp_mulComm0" (formula "1") (term "1,0,0,0"))
+      (rule "polySimp_rightDist" (formula "1") (term "1,0,0,0"))
+      (rule "mul_literals" (formula "1") (term "0,1,0,0,0"))
+      (rule "polySimp_addAssoc" (formula "1") (term "0,0,0"))
+      (rule "polySimp_addComm1" (formula "1") (term "0,0,0,0"))
+      (rule "add_literals" (formula "1") (term "0,0,0,0,0"))
+      (rule "polySimp_pullOutFactor1b" (formula "1") (term "0,0,0"))
+      (rule "add_literals" (formula "1") (term "1,1,0,0,0"))
+      (rule "times_zero_1" (formula "1") (term "1,0,0,0"))
+      (rule "add_zero_right" (formula "1") (term "0,0,0"))
+      (rule "leq_literals" (formula "1") (term "0,0"))
+       (builtin "One Step Simplification" (formula "1"))
+      (rule "inEqSimp_contradInEq1" (formula "1") (ifseqformula "7"))
+      (rule "qeq_literals" (formula "1") (term "0"))
+       (builtin "One Step Simplification" (formula "1"))
+      (rule "closeFalse" (formula "1"))
+   )
+)
+(branch "Null Reference (data = null)"
+    (builtin "One Step Simplification" (formula "19"))
+    (builtin "One Step Simplification" (formula "1") (ifInst ""  (formula "16")))
+   (rule "closeFalse" (formula "1"))
+)
+(branch "Index Out of Bounds (data != null, but i Out of Bounds!)"
+   (rule "false_right" (formula "19"))
+    (builtin "One Step Simplification" (formula "1") (ifInst ""  (formula "16")))
+   (rule "inEqSimp_ltToLeq" (formula "1") (term "1"))
+   (rule "times_zero_1" (formula "1") (term "1,0,0,1"))
+   (rule "add_zero_right" (formula "1") (term "0,0,1"))
+   (rule "applyEq" (formula "3") (term "1,0,2,0") (ifseqformula "2"))
+   (rule "polySimp_addAssoc" (formula "3") (term "0,2,0"))
+   (rule "add_literals" (formula "3") (term "0,0,2,0"))
+   (rule "add_zero_left" (formula "3") (term "0,2,0"))
+   (rule "inEqSimp_sepNegMonomial0" (formula "5"))
+   (rule "polySimp_mulLiterals" (formula "5") (term "0"))
+   (rule "polySimp_elimOne" (formula "5") (term "0"))
+   (rule "inEqSimp_sepPosMonomial0" (formula "4") (term "1,0,0"))
+   (rule "polySimp_mulComm0" (formula "4") (term "1,1,0,0"))
+   (rule "polySimp_rightDist" (formula "4") (term "1,1,0,0"))
+   (rule "polySimp_mulLiterals" (formula "4") (term "1,1,1,0,0"))
+   (rule "mul_literals" (formula "4") (term "0,1,1,0,0"))
+   (rule "polySimp_elimOne" (formula "4") (term "1,1,1,0,0"))
+   (rule "inEqSimp_sepPosMonomial0" (formula "1") (term "1"))
+   (rule "mul_literals" (formula "1") (term "1,1"))
+   (rule "inEqSimp_contradInEq1" (formula "1") (term "0") (ifseqformula "5"))
+   (rule "inEqSimp_homoInEq1" (formula "1") (term "0,0"))
+   (rule "polySimp_pullOutFactor1b" (formula "1") (term "0,0,0"))
+   (rule "add_literals" (formula "1") (term "1,1,0,0,0"))
+   (rule "times_zero_1" (formula "1") (term "1,0,0,0"))
+   (rule "add_zero_right" (formula "1") (term "0,0,0"))
+   (rule "leq_literals" (formula "1") (term "0,0"))
+    (builtin "One Step Simplification" (formula "1"))
+   (rule "inEqSimp_contradInEq0" (formula "7") (ifseqformula "1"))
+   (rule "qeq_literals" (formula "7") (term "0"))
+    (builtin "One Step Simplification" (formula "7"))
+   (rule "closeFalse" (formula "7"))
+)
+)
+}

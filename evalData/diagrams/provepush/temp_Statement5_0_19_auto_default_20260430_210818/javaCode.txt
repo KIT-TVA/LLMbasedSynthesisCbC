@@ -1,0 +1,1 @@
+data[length(data) - 1] = newTop

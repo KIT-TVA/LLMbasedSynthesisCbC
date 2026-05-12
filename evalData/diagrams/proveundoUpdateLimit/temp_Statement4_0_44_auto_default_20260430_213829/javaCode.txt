@@ -1,0 +1,1 @@
+self.withdrawDaily = Math.max(self.withdrawDaily, withdrawDaily8_oldVal); self.withdrawHourly = Math.max(self.withdrawHourly, withdrawHourly4_oldVal); self.balance = balance7_oldVal - x;

@@ -1,0 +1,1 @@
+self.data = java.util.Arrays.copyOf(self.data, self.data.length + 1); self.data[self.data.length - 1] = newTop;

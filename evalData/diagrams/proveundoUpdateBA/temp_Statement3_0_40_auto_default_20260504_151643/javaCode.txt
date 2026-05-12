@@ -1,0 +1,1 @@
+ret = undoUpdate(x); ret == false ? balance = newBalance + x : balance = newBalance;

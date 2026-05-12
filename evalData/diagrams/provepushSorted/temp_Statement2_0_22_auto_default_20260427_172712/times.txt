@@ -1,0 +1,4 @@
+['start', 'setup', 'extract', 'read_vars', 'prep_prompt', 'start_synth', 'end_synth', 'splice', 'verify', 'done']
+[0, 5, 6, 6, 6, 2053, 2055, 14911]
+[5, 1, 0, 0, 2047, 2, 12856]
+{'provider': 'anthropic', 'model': 'claude-sonnet-4-5'}

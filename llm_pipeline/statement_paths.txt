@@ -1,0 +1,5 @@
+﻿evalData_noPredicates\diagrams\proveupdateBA\Statement1.key
+evalData_noPredicates\diagrams\proveupdateBA\Statement2.key
+evalData_noPredicates\diagrams\proveupdateBA\Statement3.key
+
+

@@ -1,0 +1,216 @@
+﻿{
+  "jobs": [
+    {
+      "project":  "Exponentation",
+      "cbcmodel_path":  "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\Exponentation.cbcmodel",
+      "statement_paths":  [
+                              "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveExponentation\\Statement1.key",
+                              "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveExponentation\\Statement2.key",
+                              "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveExponentation\\Statement3.key"
+                          ],
+      "provider":  "gemini",
+      "model":  "gemini-3.1-pro-preview",
+      "java_source":  "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates",
+      "context_files":  "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\Helper.java"
+    },
+    {
+      "project":  "FactorialGraphical",
+      "cbcmodel_path":  "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\FactorialGraphical.cbcmodel",
+      "statement_paths":  [
+                              "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveFactorialGraphical\\Statement1.key",
+                              "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveFactorialGraphical\\Statement2.key",
+                              "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveFactorialGraphical\\Statement3.key"
+                          ],
+      "provider":  "gemini",
+      "model":  "gemini-3.1-pro-preview",
+      "java_source":  "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates",
+      "context_files":  "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\Helper.java"
+    },
+    {
+      "project":  "LinearSearch",
+      "cbcmodel_path":  "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\LinearSearch.cbcmodel",
+      "statement_paths":  [
+                              "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveLinearSearch\\Statement1.key",
+                              "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveLinearSearch\\Statement2.key"
+                          ],
+      "provider":  "gemini",
+      "model":  "gemini-3.1-pro-preview",
+      "java_source":  "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates"
+    },
+    {
+      "project":  "maxElement",
+      "cbcmodel_path":  "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\maxElement.cbcmodel",
+      "statement_paths":  [
+                              "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provemaxElement\\Statement1.key",
+                              "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provemaxElement\\Statement2.key",
+                              "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provemaxElement\\Statement3.key",
+                              "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provemaxElement\\Statement5.key"
+                          ],
+      "provider":  "gemini",
+      "model":  "gemini-3.1-pro-preview",
+      "java_source":  "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates"
+    },
+    {
+      "project":  "Logarithm",
+      "cbcmodel_path":  "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\Logarithm.cbcmodel",
+      "statement_paths":  [
+                              "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveLogarithm\\Statement1.key",
+                              "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveLogarithm\\Statement2.key"
+                          ],
+      "provider":  "gemini",
+      "model":  "gemini-3.1-pro-preview",
+      "java_source":  "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates",
+      "context_files":  "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\Helper.java"
+    },
+    {
+      "project": "push",
+      "cbcmodel_path": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\push.cbcmodel",
+      "statement_paths": [
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provepush\\Statement1.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provepush\\Statement2.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provepush\\Statement3.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provepush\\Statement4.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provepush\\Statement5.key"
+      ],
+      "provider": "gemini",
+      "model": "gemini-3.1-pro-preview",
+      "java_source": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates",
+      "context_files": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\IntList.java"
+    },
+    {
+      "project": "pushLimited",
+      "cbcmodel_path": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\pushLimited.cbcmodel",
+      "statement_paths": [
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provepushLimited\\Statement1.key"
+      ],
+      "provider": "gemini",
+      "model": "gemini-3.1-pro-preview",
+      "java_source": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates",
+      "context_files": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\IntList.java"
+    },
+    {
+      "project": "pushSorted",
+      "cbcmodel_path": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\pushSorted.cbcmodel",
+      "statement_paths": [
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provepushSorted\\Statement1.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provepushSorted\\Statement2.key"
+      ],
+      "provider": "gemini",
+      "model": "gemini-3.1-pro-preview",
+      "java_source": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates",
+      "context_files": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\IntList.java"
+    },
+    {
+      "project": "sortDec",
+      "cbcmodel_path": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\sortDec.cbcmodel",
+      "statement_paths": [
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provesortDec\\Statement1.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provesortDec\\Statement2.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provesortDec\\Statement3.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provesortDec\\Statement4.key"
+      ],
+      "provider": "gemini",
+      "model": "gemini-3.1-pro-preview",
+      "java_source": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates",
+      "context_files": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\IntList.java"
+    },
+    {
+      "project": "sortInc",
+      "cbcmodel_path": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\sortInc.cbcmodel",
+      "statement_paths": [
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provesortInc\\Statement1.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provesortInc\\Statement2.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provesortInc\\Statement3.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provesortInc\\Statement4.key"
+      ],
+      "provider": "gemini",
+      "model": "gemini-3.1-pro-preview",
+      "java_source": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates",
+      "context_files": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\IntList.java"
+    },
+    {
+      "project": "transfer",
+      "cbcmodel_path": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\transfer.cbcmodel",
+      "statement_paths": [
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provetransfer\\Statement1.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provetransfer\\Statement2.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provetransfer\\Statement3.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provetransfer\\Statement4.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provetransfer\\Statement5.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provetransfer\\Statement6.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\provetransfer\\Statement7.key"
+      ],
+      "provider": "gemini",
+      "model": "gemini-3.1-pro-preview",
+      "java_source": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates",
+      "context_files": [
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\Transaction.java",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\Account.java"
+      ]
+    },
+    {
+      "project": "undoUpdateBA",
+      "cbcmodel_path": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\undoUpdateBA.cbcmodel",
+      "statement_paths": [
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveundoUpdateBA\\Statement1.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveundoUpdateBA\\Statement2.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveundoUpdateBA\\Statement3.key"
+      ],
+      "provider": "gemini",
+      "model": "gemini-3.1-pro-preview",
+      "java_source": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates",
+      "context_files": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\Account.java"
+    },
+    {
+      "project": "undoUpdateLimit",
+      "cbcmodel_path": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\undoUpdateLimit.cbcmodel",
+      "statement_paths": [
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveundoUpdateLimit\\Statement1.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveundoUpdateLimit\\Statement2.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveundoUpdateLimit\\Statement3.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveundoUpdateLimit\\Statement4.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveundoUpdateLimit\\Statement5.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveundoUpdateLimit\\Statement6.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveundoUpdateLimit\\Statement7.key"
+      ],
+      "provider": "gemini",
+      "model": "gemini-3.1-pro-preview",
+      "java_source": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates",
+      "context_files": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\Account.java"
+    },
+    {
+      "project": "updateBA",
+      "cbcmodel_path": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\updateBA.cbcmodel",
+      "statement_paths": [
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveupdateBA\\Statement1.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveupdateBA\\Statement2.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveupdateBA\\Statement3.key"
+      ],
+      "provider": "gemini",
+      "model": "gemini-3.1-pro-preview",
+      "java_source": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates",
+      "context_files": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\Account.java"
+    },
+    {
+      "project": "updateLimit",
+      "cbcmodel_path": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\updateLimit.cbcmodel",
+      "statement_paths": [
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveupdateLimit\\Statement1.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveupdateLimit\\Statement2.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveupdateLimit\\Statement3.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveupdateLimit\\Statement4.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveupdateLimit\\Statement5.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveupdateLimit\\Statement6.key",
+        "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\diagrams\\proveupdateLimit\\Statement7.key"
+      ],
+      "provider": "gemini",
+      "model": "gemini-3.1-pro-preview",
+      "java_source": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates",
+      "context_files": "C:\\Users\\hanna\\OneDrive\\Dokumente\\CorCAInS\\LLMSynthesisPipeline\\evalData_noPredicates\\Account.java"
+    }
+  ]
+}
+
+
+
+

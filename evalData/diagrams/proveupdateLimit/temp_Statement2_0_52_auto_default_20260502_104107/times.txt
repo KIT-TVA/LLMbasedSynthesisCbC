@@ -1,0 +1,4 @@
+['start', 'setup', 'extract', 'read_vars', 'prep_prompt', 'start_synth', 'end_synth', 'splice', 'verify', 'done']
+[0, 3, 4, 4, 4, 13575, 13581, 31846]
+[3, 1, 0, 0, 13571, 6, 18265]
+{'provider': 'gemini', 'model': 'gemini-3.1-pro-preview'}

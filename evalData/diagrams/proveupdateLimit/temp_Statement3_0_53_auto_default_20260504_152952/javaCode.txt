@@ -1,0 +1,1 @@
+ret = self.update(newWithdrawHourly - self.withdrawHourly + (newWithdrawDaily - self.withdrawDaily));

@@ -1,0 +1,1 @@
+n = 1; l = 0; while ((n+1)*Helper.pow(2,l) <= N) { if (N < (n+1)*Helper.pow(2,l+1)) { n = 2*n; l = l+1; } else { n = n+1; } }

@@ -1,0 +1,4 @@
+['start', 'setup', 'extract', 'read_vars', 'prep_prompt', 'start_synth', 'end_synth', 'splice', 'verify', 'done']
+[0, 3, 3, 3, 3, 24342, 24351, 39435]
+[3, 0, 0, 0, 24339, 9, 15084]
+{'provider': 'openai', 'model': 'gpt-5.5'}

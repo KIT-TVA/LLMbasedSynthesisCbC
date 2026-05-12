@@ -1,0 +1,1 @@
+self.source.update(-amount);

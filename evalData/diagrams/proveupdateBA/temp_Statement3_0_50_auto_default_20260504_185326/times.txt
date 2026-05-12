@@ -1,0 +1,4 @@
+['start', 'setup', 'extract', 'read_vars', 'prep_prompt', 'start_synth', 'end_synth', 'splice', 'verify', 'done']
+[0, 3, 3, 4, 4, 120696, 120699, 133048]
+[3, 0, 1, 0, 120692, 3, 12349]
+{'provider': 'grok', 'model': 'grok-4.3'}
