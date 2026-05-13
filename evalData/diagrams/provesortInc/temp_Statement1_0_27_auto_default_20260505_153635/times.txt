@@ -1,4 +1,0 @@
-['start', 'setup', 'extract', 'read_vars', 'prep_prompt', 'start_synth', 'end_synth', 'splice', 'verify', 'done']
-[0, 16, 17, 21, 21, 9497, 9505, 37713]
-[16, 1, 4, 0, 9476, 8, 28208]
-{'provider': 'anthropic', 'model': 'deepseek-v4-pro'}

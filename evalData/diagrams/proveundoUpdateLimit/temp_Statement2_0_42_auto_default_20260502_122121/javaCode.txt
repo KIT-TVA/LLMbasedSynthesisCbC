@@ -1,1 +1,0 @@
-newWithdrawDaily = newWithdrawDaily - x; newWithdrawHourly = newWithdrawHourly - x;

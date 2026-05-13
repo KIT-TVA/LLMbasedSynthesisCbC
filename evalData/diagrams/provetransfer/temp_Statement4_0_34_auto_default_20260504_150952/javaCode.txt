@@ -1,1 +1,0 @@
-ret = true; self.source.balance = self.source.balance + (-amount); self.destination.balance = self.destination.balance + amount

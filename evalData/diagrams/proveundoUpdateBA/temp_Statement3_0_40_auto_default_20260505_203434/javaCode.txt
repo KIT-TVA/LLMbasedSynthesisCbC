@@ -1,1 +1,0 @@
-ret = true; balance = newBalance;

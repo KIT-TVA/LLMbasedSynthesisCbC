@@ -1,1 +1,0 @@
-boolean result = destination.update(amount); if (result) { ret = false; } else { ret = true; }

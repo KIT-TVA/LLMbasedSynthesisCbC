@@ -1,1 +1,0 @@
-ret = destination.update(amount);

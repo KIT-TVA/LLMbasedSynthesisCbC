@@ -1,9 +1,0 @@
-i = 0;
-        while (i < data.length) {
-            j = data.length-2;
-            while (j>=i) {
-                // ...
-                j--;
-            }
-            i++;
-        }

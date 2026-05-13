@@ -1,1 +1,0 @@
-ret = self.source.original_undoUpdate(amount);

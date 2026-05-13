@@ -1,6 +1,0 @@
-int newBalance = balance + x;
-        if (newBalance < OVERDRAFT_LIMIT) {
-            return false;
-        }
-        balance = newBalance;
-        return true;

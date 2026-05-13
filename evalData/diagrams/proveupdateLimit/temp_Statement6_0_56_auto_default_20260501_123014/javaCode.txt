@@ -1,1 +1,0 @@
-self.withdrawDaily = newWithdrawDaily; self.withdrawHourly = newWithdrawHourly;

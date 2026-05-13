@@ -1,4 +1,0 @@
-['start', 'setup', 'extract', 'read_vars', 'prep_prompt', 'start_synth', 'end_synth', 'splice', 'verify', 'done']
-[0, 3, 3, 4, 4, 8548, 8550, 24738]
-[3, 0, 1, 0, 8544, 2, 16188]
-{'provider': 'anthropic', 'model': 'deepseek-v4-flash'}
