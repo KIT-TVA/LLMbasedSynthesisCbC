@@ -1,4 +1,12 @@
-﻿# LLM Synthesis Pipeline (Reproducible Batch Mode)
+# LLM-based Program Synthesis in Correctness-by-Construction Engineering
+
+In this repository, we provide supplementary material for the paper "LLM-based Program Synthesis in Correctness-by-Construction Engineering" by Maximilian Kodetzki, Hannah Grimm, Fynn Demmler, and Ina Schaefer.
+
+- `evalData` contains the subject systems of the evaluation and all logs of LLM conversations derived from the evaluation.
+- `llm_pipeline` contains the implementation of the evaluation pipeline of LLM-based program synthesis. It can be run using the instructions below.
+- `results` contains the collected results of both, the classic and LLM-based synthesis, as excel sheets.
+ 
+# LLM Synthesis Pipeline
 
 Only the following execution path is supported:
 
