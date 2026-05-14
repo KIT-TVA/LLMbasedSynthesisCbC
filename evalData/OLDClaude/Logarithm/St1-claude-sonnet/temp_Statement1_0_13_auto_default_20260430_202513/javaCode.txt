@@ -1,1 +1,0 @@
-n = N / Helper.pow(2, l)

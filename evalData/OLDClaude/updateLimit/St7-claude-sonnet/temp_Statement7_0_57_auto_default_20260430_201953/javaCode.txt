@@ -1,1 +1,0 @@
-ret = balanceChangedResult(ret, self.balance, balance7_oldVal, x) && withdrawChangedResult(ret, self.withdrawDaily, withdrawDaily8_oldVal, self.withdrawHourly, withdrawHourly4_oldVal)

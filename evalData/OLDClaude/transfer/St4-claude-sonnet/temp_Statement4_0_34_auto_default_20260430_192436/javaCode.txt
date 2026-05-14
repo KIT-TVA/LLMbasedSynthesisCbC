@@ -1,1 +1,0 @@
-ret = self.source.update(-amount); ret = ret & self.destination.update(amount)

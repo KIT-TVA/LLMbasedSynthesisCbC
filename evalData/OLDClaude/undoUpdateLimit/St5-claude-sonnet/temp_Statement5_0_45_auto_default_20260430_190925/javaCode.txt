@@ -1,1 +1,0 @@
-ret = self.undoUpdate(x); self.withdrawDaily = newWithdrawDaily; self.withdrawHourly = newWithdrawHourly

@@ -329,9 +329,9 @@ def execute_llm_pipeline(info: dict) -> bool:
     info["timestamps"].append(time.time())
 
     # Resolve KeY jar BEFORE calling run_key
-    key_file = normpath(join(dirname(__file__), "..", "pythonScripts", "key-2.13.0-exe.jar"))
+    key_file = normpath(join(dirname(__file__), "..", "key-2.13.0-exe.jar"))
     if not exists(key_file):
-        alt = normpath(join(info.get("src_dir", ""), "pythonScripts", "key-2.13.0-exe.jar"))
+        alt = normpath(join(info.get("src_dir", ""), "key-2.13.0-exe.jar"))
         if exists(alt):
             key_file = alt
         else:

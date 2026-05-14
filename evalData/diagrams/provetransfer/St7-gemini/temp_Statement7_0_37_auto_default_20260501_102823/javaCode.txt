@@ -1,1 +1,0 @@
-ret = source.update(-amount) && (destination.update(amount) || !source.undoUpdate(-amount));
